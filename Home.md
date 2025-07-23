@@ -1,0 +1,1 @@
+Bem-vindo à Wiki do RPG Batalha! Documentação detalhada em breve.
