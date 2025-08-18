@@ -19,6 +19,3 @@ Explore as seções abaixo para entender cada componente do projeto:
 
 * **[Schema do Banco de Dados](wiki/Schema-do-Banco-de-Dados)**
     * Consulte a estrutura detalhada da tabela `herois` no banco de dados SQLite, com a descrição de cada coluna.
-
-* **[Guia de Contribuição](wiki/Guia-de-Contribuição)**
-    * Quer ajudar a expandir o projeto? Aqui você encontrará as diretrizes para preparar seu ambiente, seguir o estilo de código e enviar suas contribuições.RPG Batalha! Documentação detalhada em breve.
