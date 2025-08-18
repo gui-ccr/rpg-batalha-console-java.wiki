@@ -16,4 +16,4 @@
 
 ### **Colaboração**
 * **[Guia de Contribuição](wiki/Guia-de-Contribuição)**
-* **[Voltar ao Repositório Principal](../..) **
+* [Voltar ao Repositório Principal](../..)
