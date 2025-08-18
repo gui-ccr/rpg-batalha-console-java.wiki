@@ -4,6 +4,32 @@ Esta seção detalha as regras e fórmulas que governam o sistema de combate, pr
 
 O combate é baseado em um sistema de turnos onde o Herói e o Monstro se revezam em suas ações até que a vida de um deles chegue a zero. A ordem dos ataques é determinada pela agilidade, mas no estado atual, o Herói sempre ataca primeiro para uma melhor jogabilidade.
 
+O diagrama abaixo ilustra a sequência lógica de eventos e verificações que ocorrem sempre que um personagem ataca o outro durante um turno de combate.
+
+```mermaid
+graph TD
+    A["Início do Turno: Atacante escolhe 'Atacar'"] --> B{"Verifica Esquiva do Alvo"};
+    B -- "Sim (Alvo se esquiva)" --> C["Dano = 0 <br> Fim do Turno"];
+    B -- "Não (Ataque acerta)" --> D{"Verifica Acerto Crítico do Atacante"};
+    D -- "Sim (Ataque Crítico)" --> E["Calcula Dano Final <br> Dano = (Força - Defesa/2) * 2"];
+    D -- "Não (Ataque Normal)" --> F["Calcula Dano Final <br> Dano = Força - Defesa/2"];
+    E --> G{"Dano Final <= 0?"};
+    F --> G;
+    G -- "Sim" --> H["Dano Mínimo = 1"];
+    G -- "Não" --> I["Mantém Dano Calculado"];
+    H --> J["Alvo recebe 1 de dano"];
+    I --> K["Alvo recebe o dano final"];
+    J --> L["Fim do Turno"];
+    K --> L["Fim do Turno"];
+
+    %% Estilo para Legibilidade
+    style A fill:#d4edda,stroke:#155724,stroke-width:2px,color:#333
+    style C fill:#f8d7da,stroke:#721c24,stroke-width:2px,color:#333
+    style L fill:#cce5ff,stroke:#004085,stroke-width:2px,color:#333
+```
+
+
+
 ### Fórmula de Dano
 
 O cálculo de dano é o coração do sistema de combate. Ele leva em consideração o ataque do agressor e a defesa do alvo.
